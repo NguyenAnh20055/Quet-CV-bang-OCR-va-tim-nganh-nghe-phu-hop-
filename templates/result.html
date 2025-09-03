@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kết quả phân tích CV</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
+        integrity="sha512-jQw7fqvYB0/LfqUu0n4aNxq0NYBvZ7Eh6RrS5jK5OD/9v0O1vZPYNXnXfP0KtHVvq2l1dEb9HR2P3E0q3l7Teg==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1500&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    header, h1, .card, .text-center {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background-color: rgba(255,255,255,0.9);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background-color: rgba(255,255,255,0.85);
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+    .card-header {
+      background-color: #007bff;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      border-radius: 12px 12px 0 0;
+    }
+    .job-list li {
+      margin-bottom: 10px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .job-list li:hover {
+      transform: translateX(5px);
+      color: #007bff;
+    }
+
+    .content-wrapper {
+      padding: 20px 40px;
+    }
+
+    .text-center a {
+      transition: background-color 0.3s ease;
+    }
+    .text-center a:hover {
+      background-color: #0056b3;
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="d-flex align-items-center">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRZ3Ky03K40XCVWZVbm6aKmhLkhMN-UgjSZQ&s" 
+         alt="icon" width="50" class="me-2" style="border-radius:50%;">
+    <span class="fw-bold text-primary" style="font-size:28px">Gợi ý việc làm</span>
+  </div>
+  {% if session.get('user_id') %}
+  <div class="d-flex align-items-center gap-3">
+      <span class="fw-bold">Xin chào, {{ session.get('user_name') }}</span>
+      <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Đăng xuất</a>
+  </div>
+  {% endif %}
+</header>
+
+<div class="content-wrapper">
+  <h1 class="text-center mb-4">
+    <i class="fa-solid fa-user me-2"></i>Thông tin ứng viên & Gợi ý việc làm
+  </h1>
+
+  <div class="card p-3">
+    <div class="card-header"><i class="fa-solid fa-id-card me-2"></i>Thông tin ứng viên</div>
+    <div class="card-body">
+      <p><strong>Họ tên:</strong> {{ info.HoTen }}</p>
+      <p><strong>Email:</strong> {{ info.Email }}</p>
+      <p><strong>Điện thoại:</strong> {{ info.SoDienThoai }}</p>
+      <p><strong>Địa chỉ:</strong> {{ info.DiaChi }}</p>
+      <p><strong>Kỹ năng:</strong> {{ info.KyNang | join(', ') }}</p>
+      <p><strong>Học vấn:</strong> {{ info.HocVan }}</p>
+      <p><strong>Kinh nghiệm:</strong> {{ info.KinhNghiem }}</p>
+    </div>
+  </div>
+
+  <div class="card p-3">
+    <div class="card-header"><i class="fa-solid fa-briefcase me-2"></i>Gợi ý việc làm</div>
+    <div class="card-body">
+      <ul class="job-list">
+        {% for job in jobs %}
+          <li><i class="fa-solid fa-check text-success me-2"></i>{{ job.Job }} - Match: {{ job.Match }}% - Kỹ năng phù hợp: {{ job.MatchedSkills }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+      <i class="fa-solid fa-arrow-left me-2"></i>Quay lại tải CV
+    </a>
+  </div>
+</div>
+
+</body>
+</html>
