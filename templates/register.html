@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng ký ứng viên</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<style>
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBw0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ8NDQ4NFREWFxURFRUYKCggGBolGxUVITEhJSkrLi4uFx8zODMtNy0tLisBCgoKDQ0NFQ8NFS0dFRkrKy0rKysrKysrLSsrLS0rLSstLSsrKystKy0rKy0tKysrKys3OCs4LTctKy03Ny0tLf/AABEIAKgBLAMBIgACEQEDEQH/xAAbAAEBAQEBAAMAAAAAAAAAAAAAAQIDBQQGB//EACkQAQEAAQIEBgIDAQEAAAAAAAABEQIhQWFxkTFRgaGx8BLRUsHx4QP/xAAZAQEBAQEBAQAAAAAAAAAAAAABAAIDBAX/xAAXEQEBAQEAAAAAAAAAAAAAAAAAAREC/9oADAMBAAIRAxEAPwD9DkdLw6QmOnu3dHhvPCefk+na+JIzpbhNPOe7c0857sWtyNad/Hu1hJp5zu6aZw2s6xi10kSNxfw59t6uccMfLOukameOPX7lvMxmS+WcuUb0sV0jUvL5al5TszhqQNRdNv3Zv8ud6sZVlpYpBNKoAqACIqJCKhAgIFRWSBKqUhlFQhKlVCyzUq1CzWRazWmXwZHWTMnS4MZ37/tZNul+/Dra80jMjci3Tx4VZGdbkJHTTPZNMb5M2ukg1KzGozWo1LyjUwzGoy3G9uokWBuLGkixkrFRYGlATSgBCKiQioQgBAgIJWaqEIioWUqVWaWUqLUpCVlUaZcPxsbmna+Xj97k2dP/AD458Lt5b8GrXORjTOHbqSNTTOHu3dPG+H9i1qRJtOd+AWBrCNQkajLUhGokagahGokajLZGokUGCwUNCooIAkIBQlBBChSEqVUQRFqEJUWpSzUrNVK0zUZrVZpZqItZpZTDdm0nqaZ95LjN6rVhdPHhdxrX47eE2iYDWGFhI0DiSNQWBqQUWQNRYosDSwFBFIAqACAiQUCkRaiACUgRWSylRahFGaqFmpUqs0hKlVks0rK1Cy6ybW+jUmJz+4/a4x6e9L/29WNdMYkWRcLgrEUXAOEUWQNYRqEigiwA0KKCLEUEASEBIRUIEAgQEERWSCoJSKiLULNSotZpZKytQs1KytRoV8vxvKb9WW7MTr8JhydsTBhVRxFwuDAJIooIsMCOCiggKiABAIkAEIFRIBCBFSoIi1kgRWSzRBCylSrWaQlSqlrTKMWtVjJjFehTC4HF6kwuFAkVcCOGAVFFFBAVEACAEhAKEBBACBAQRKqUhEAipUKhZpUpUpCVKqSbzqWalTDVs4bdWbL19yymznbyi2s6/Hld41GLXpqDzvbgKJIooKKCQKAgCQAkIBQCICAgAhQgiZKhUKEWpSyiUQslZVKQlJ8Bjb1LLN1XzvdLq+4i7dfhjVq9OjTNXVq88eu9ZmvT/GMaq55anLla9rAo8r6ICooKBACQAkAiSoBQIICAkAhACICCECCECCFkSlQhBrExm9mbev3kmal7/Br1XtsuZOEzw4+rH5coYEtn+fpjVPLfots8vdjVZznu3I52saqxa6Wy8/Tdi6J/KTrtW45WvcAeJ9QASAEgESUQSACBASEBABCgEQEEIEWoQJRCKIJaWUpAxt8/pA073r4p8e9a0zPKTOPvmxqnnnlsmWdVZwv5cv7Y1astxm1Lzvbdi2eXc1Vi1uRytTVqv3ZzWstxytfYgHgfXAEkASACgBBAEhAQACkAQRAIQQQEAhKgFlKgEUnne3matWfDb2UQtY1eHXdjINRmpq1X/ZljVq5T3BqMVztnOe7GrHn3gNxyrnZ07xnF8r2BvXKv/9k='); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+  }
+
+  @keyframes backgroundAnimation {
+    0% { background-position: center top; }
+    50% { background-position: center bottom; }
+    100% { background-position: center top; }
+  }
+
+  form {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    color: hsl(0, 0%, 1%);
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  label {
+    color: #0b0b0b;
+  }
+
+  .btn-success {
+    background-color: rgba(0,128,0,0.5);
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  .btn-success:hover {
+    background-color: rgba(0,128,0,0.7);
+    color: #fff;
+  }
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: #ffd700;
+  }
+
+  .alert {
+    background-color: rgba(255,255,255,0.3);
+    color: #000;
+    border: none;
+    backdrop-filter: blur(5px);
+  }
+
+  .container {
+    padding: 0 !important;
+  }
+</style>
+</head>
+<body>
+
+<div>
+  <h1>Đăng ký</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="alert alert-warning">
+        {% for msg in messages %}
+          <div>{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form action="{{ url_for('register') }}" method="post">
+    <div class="mb-3">
+      <label for="HoTen" class="form-label">Họ và tên</label>
+      <input type="text" name="HoTen" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="Email" class="form-label">Email</label>
+      <input type="email" name="Email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label for="MatKhau" class="form-label">Mật khẩu</label>
+      <input type="password" name="MatKhau" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-success w-100">Đăng ký</button>
+    <hr style="border-color: rgba(255,255,255,0.5); margin: 20px 0;">
+    <p class="text-center">Đã có tài khoản? <a href="{{ url_for('login_page') }}">Đăng nhập tại đây</a></p>
+  </form>
+</div>
+
+</body>
+</html>
